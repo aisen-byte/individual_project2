@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LookFinder — поиск одежды по фото в Якутске</title>
+<meta name="description" content="Загрузите фото — LookFinder распознает вещи и найдёт похожие на маркетплейсах и в объявлениях Якутска.">
+<meta name="theme-color" content="#22231f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LookFinder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap">
+<style>
+:root{--bg:#f1efe9;--card:#faf9f4;--ink:#24241f;--mute:#77776f;--line:#dedcd4;--sand:#e7e1d7;--err:#a3342b;--errbg:#f9e8e5;--lime:#c8ff4b;--side:#22231f;
+--serif:"Prata",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181915;--card:#22231e;--ink:#f1efe6;--mute:#a3a39a;--line:#36372f;--sand:#2a2b25;--err:#ff9a91;--errbg:#3a201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181915;--card:#22231e;--ink:#f1efe6;--mute:#a3a39a;--line:#36372f;--sand:#2a2b25;--err:#ff9a91;--errbg:#3a201d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 var(--sans);min-width:320px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,.frame:focus-visible{outline:2px solid #8fcf00;outline-offset:3px}
+.hidden{display:none!important}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side{position:fixed;inset:0 auto 0 0;width:240px;z-index:10;display:flex;flex-direction:column;padding:32px 20px 24px;background:var(--side);color:#f7f5ee;border-right:1px solid #34352f}
+.brand{display:flex;align-items:center;gap:11px;margin:0 10px 48px;font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.mark{width:28px;height:28px;display:grid;place-items:center;color:#24241f;background:var(--lime);border-radius:50%;font-size:16px}
+.nav{display:grid;gap:7px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:11px;color:#9d9e95;font-size:13px;text-align:left;transition:.2s}
+.nv svg{font-size:18px}.nv:hover{color:#fff;background:#2c2d28}.nv.on{color:#f8f7f0;background:#353630}
+.cnt{margin-left:auto;padding:2px 7px;background:#46483f;border-radius:10px;color:var(--lime);font-size:10px}
+.note{margin:auto 10px 8px;padding:20px 0;border-top:1px solid #3c3d37;color:#b6b6ad;font-family:var(--serif);font-size:12px;line-height:1.75}
+.eb{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.note .eb{display:block;margin-bottom:10px;color:var(--lime);font-family:var(--sans);font-size:9px}
+main{margin-left:240px;padding:54px clamp(24px,4.4vw,72px) 70px;min-width:0}
+.wrap{max-width:1180px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:42px;margin-bottom:34px}
+h1{margin:12px 0 0;font:400 clamp(34px,4.1vw,58px)/1.06 var(--serif);letter-spacing:-.03em}
+h1 em{color:var(--mute);font-style:normal}
+.hc{max-width:320px;color:var(--mute);font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,.7fr);gap:18px}
+.up{overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(51,48,40,.06)}
+.frame{position:relative;height:min(54vh,500px);min-height:340px;overflow:hidden;background:var(--sand);display:grid;place-items:center;text-align:center;cursor:pointer;transition:.2s}
+.frame.over{background:#dfe9c2;outline:2px dashed #8fcf00;outline-offset:-10px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),transparent 35%,rgba(0,0,0,.14));pointer-events:none}
+.frame.empty:after{display:none}
+.drop{padding:20px;color:var(--mute)}
+.drop .big{width:64px;height:64px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:var(--side);color:var(--lime);font-size:26px}
+.drop b{display:block;color:var(--ink);font:400 22px var(--serif);margin-bottom:6px}
+.rep{position:absolute;z-index:2;left:18px;top:18px;display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(32,32,28,.66);backdrop-filter:blur(10px);color:#fff;font-size:11px}
+.pi{position:absolute;right:18px;bottom:16px;z-index:2;color:#fff;font-size:10px;letter-spacing:.16em}
+.scan{position:absolute;z-index:3;left:0;right:0;height:2px;background:var(--lime);box-shadow:0 0 18px 5px rgba(200,255,75,.6);animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{from{top:5%}to{top:95%}}
+.opts{padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:14px}
+.og{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.og>.eb{flex:0 0 74px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12px;min-height:36px;transition:.2s}
+.chip:hover{border-color:#8fcf00}.chip[aria-pressed="true"]{background:var(--side);border-color:var(--side);color:var(--lime)}
+input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;padding:10px 13px;font:inherit;font-size:13px}
+.uf{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px 16px 22px;border-top:1px solid var(--line)}
+.uf strong,.uf span{display:block}.uf strong{font-size:13px}.uf span{margin-top:2px;color:var(--mute);font-size:11px}
+.glow{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;min-width:235px;padding:14px 18px;overflow:hidden;border:1px solid #262820;border-radius:11px;background:#252720;color:#ecffd0;font-size:13px;font-weight:700;animation:gp 2.3s ease-in-out infinite;transition:.25s}
+.glow svg{font-size:18px}
+.glow:before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle,rgba(200,255,75,.2),transparent 62%);opacity:.35;transition:.25s}
+.glow:hover:not(:disabled){color:#182000;background:var(--lime);border-color:var(--lime);box-shadow:0 0 28px rgba(181,255,45,.58),0 0 65px rgba(181,255,45,.2);transform:translateY(-2px);animation:none}
+.glow:disabled{cursor:not-allowed;opacity:.5;animation:none}.glow.busy:disabled{cursor:wait;opacity:.85;animation:gp 2.3s infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 0 rgba(181,255,45,0),inset 0 0 14px rgba(200,255,75,.05)}50%{box-shadow:0 0 18px rgba(181,255,45,.28),0 0 38px rgba(181,255,45,.08),inset 0 0 20px rgba(200,255,75,.1)}}
+.ferr{color:var(--err);font-size:12px;padding:0 22px 12px}
+.tp{display:flex;flex-direction:column;padding:27px 24px 14px;background:var(--sand);border-radius:20px}
+.th{display:flex;gap:12px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.th>span{display:grid;place-items:center;width:30px;height:30px;background:var(--side);color:var(--lime);border-radius:50%;font-size:15px}
+.th h2{margin:5px 0 0;font:400 18px var(--serif)}
+.tip{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tip:last-child{border:0}.tip>span{color:var(--mute);font:400 11px var(--serif);padding-top:2px}
+.tip p{margin:0;font-size:13px;line-height:1.65}.tip.ph p{color:var(--mute)}
+.sk{border-radius:8px;height:12px;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));background-size:200% 100%;animation:sh 1.3s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.res{margin-top:44px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sh h2{margin:6px 0 0;font:400 25px var(--serif)}
+.lead{margin:0 0 20px;max-width:70ch;font:400 17px/1.6 var(--serif)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}.tag{padding:4px 11px;border-radius:99px;background:var(--sand);font-size:11px;font-weight:600}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{display:flex;flex-direction:column;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:.25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 12px 25px rgba(40,39,34,.1)}
+.pi2{position:relative;min-height:120px;border-radius:9px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;color:#2b2924}
+.pc:nth-child(1) .pi2{background:#d8caa5}.pc:nth-child(2) .pi2{background:#e7e2d9}.pc:nth-child(3) .pi2{background:#c9bba0}
+.pi2 .n{position:absolute;left:14px;top:12px;font:400 30px/1 var(--serif);opacity:.5}
+.pi2 h3{margin:0;font:400 19px/1.25 var(--serif)}
+.pb{padding:13px 5px 5px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pb p{margin:0;color:var(--mute);font-size:12.5px}
+.q{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 8px 8px 11px;font-size:12.5px}
+.q code{flex:1;font:inherit;font-weight:600;word-break:break-word}
+.q button{padding:5px 10px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:700}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.shops a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;min-height:44px;transition:.2s}
+.shops a small{display:block;font-weight:500;color:var(--mute);font-size:10px}
+.shops a:hover{background:var(--lime);border-color:var(--lime);color:#182000}.shops a:hover small{color:#3b4a10}
+.shops a.loc{background:var(--sand)}
+.its{display:grid;gap:18px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
+.ith{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;padding:16px;border-radius:12px;background:var(--sand)}
+.ith .n{grid-row:span 2;font:400 34px/1 var(--serif);opacity:.45}
+.ith h3{margin:0;font:400 21px/1.25 var(--serif)}.ith p{margin:0;color:var(--mute);font-size:12.5px}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.v{display:flex;flex-direction:column;gap:9px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.v.top{border-color:#8fcf00;box-shadow:0 0 0 1px #8fcf00 inset}
+.vl{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vb{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rec{background:var(--lime);color:#182000;border-radius:99px;padding:2px 9px;font-size:10px;font-weight:700}
+.v h4{margin:0;font:400 16px/1.35 var(--serif)}
+.vm{font-size:12px;font-weight:700}.vm span{color:var(--mute);font-weight:500;white-space:pre-wrap}
+.v p{margin:0;font-size:12.5px;color:var(--mute)}
+.v ul{margin:0;padding-left:16px;font-size:12px}.v li{margin:2px 0}
+.vgo{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:11px 14px;border-radius:11px;background:var(--side);color:#ecffd0;text-decoration:none;font-weight:700;font-size:12.5px;min-height:44px;transition:.2s}
+.vgo:hover{background:var(--lime);color:#182000}
+.also{display:flex;gap:6px;flex-wrap:wrap;margin:12px 6px 4px;align-items:center;font-size:11.5px;color:var(--mute)}
+.also a,.also button{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 11px;text-decoration:none;font-weight:600;font-size:11.5px}
+.also a:hover,.also button:hover{background:var(--lime);border-color:var(--lime);color:#182000}
+.crit{margin-top:22px;padding:16px 22px}.crit summary{cursor:pointer;font-weight:700}
+.crit ol{margin:12px 0 0;padding-left:20px;color:var(--mute);font-size:13px}.crit li{margin:4px 0}
+.inv{margin:0 0 20px;font-size:13px;color:var(--mute)}.inv b{color:var(--ink)}
+.box{border-radius:16px;padding:22px;background:var(--card);border:1px solid var(--line)}
+.box.empty{text-align:center;padding:34px 20px}.box.empty h2{font:400 22px var(--serif);margin:0 0 6px}.box.empty p{margin:0 auto;color:var(--mute);max-width:48ch}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;text-align:left}
+.steps div{background:var(--bg);border-radius:12px;padding:12px;font-size:12.5px;color:var(--mute)}.steps b{display:block;color:var(--ink);margin-bottom:2px}
+.box.err{background:var(--errbg);border-color:var(--err)}.box.err h2{margin:0 0 6px;font:400 20px var(--serif);color:var(--err)}.box.err p{margin:0 0 14px}
+.btn2{border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:700;font-size:12.5px;min-height:40px}.btn2:hover{background:var(--ink);color:var(--bg)}
+.lt{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:#8fcf00;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.foot{color:var(--mute);font-size:12px;margin-top:18px}
+.hb{display:flex;align-items:center;justify-content:space-between;padding:14px 0;margin-bottom:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hb strong{font:400 16px var(--serif)}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mc{display:grid;grid-template-columns:40% 1fr 40px;align-items:end;min-height:200px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left;transition:.2s}
+.mc:hover{box-shadow:0 12px 25px rgba(40,39,34,.1);transform:translateY(-3px)}
+.mc img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.mc .t{padding:20px 14px}.mc .t span{color:var(--mute);font:400 11px var(--serif)}
+.mc h2{margin:6px 0;font:400 16px/1.35 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mc p{margin:0;color:var(--mute);font-size:12px}
+.mc .go{display:grid;place-items:center;width:32px;height:32px;margin:0 14px 18px 0;border:1px solid var(--line);border-radius:50%}
+.mc:hover .go{background:var(--lime);border-color:var(--lime);color:#182000}
+@media(max-width:980px){
+ .side{width:76px;padding:28px 12px;align-items:center}.brand{margin:0 0 40px}.brand span:last-child,.nv span,.note{display:none}
+ .nv{width:46px;height:46px;justify-content:center;padding:0;position:relative}
+ .nv .cnt{display:block;position:absolute;right:-2px;top:-2px;margin:0;padding:1px 5px}
+ main{margin-left:76px}.grid{grid-template-columns:1fr}
+ .tp{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}.th{grid-column:1/-1}.tip{border-bottom:0}
+}
+@media(max-width:680px){
+ .side{inset:auto 0 0;width:100%;height:calc(64px + env(safe-area-inset-bottom,0px));padding:8px 18px env(safe-area-inset-bottom,0px);flex-direction:row;border-right:0;border-top:1px solid #34352f}
+ .brand{display:none}.nav{width:100%;grid-template-columns:1fr 1fr}
+ .nv{width:auto;height:48px;justify-content:center;padding:0 12px}.nv span{display:inline}.nv .cnt{position:static;margin-left:6px}
+ main{margin:0;padding:28px 18px calc(90px + env(safe-area-inset-bottom,0px))}
+ .ph{display:block;margin-bottom:24px}.hc{margin-top:16px}
+ .frame{height:46vh;min-height:300px}
+ .uf{flex-direction:column;align-items:stretch}.uf>div{display:none}.glow{width:100%}
+ .og>.eb{flex:0 0 100%}
+ .tp{display:block}.pg,.mg{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+ .mc{min-height:160px}
+}
+.fls{display:flex;flex-wrap:wrap;gap:5px}
+.fls span{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid #8fcf00;background:rgba(200,255,75,.18)}
+.v .q{background:var(--card)}
+.num{width:96px;flex:none}
+@media(max-width:680px){
+ #v-search{display:flex;flex-direction:column}
+ #v-search .grid{display:contents}
+ #v-search .ph{order:0}#v-search .up{order:1;overflow:visible}#v-search .res{order:2;margin-top:28px}#v-search .tp{order:3;margin-top:22px}
+ .frame{border-radius:19px 19px 0 0}
+ .uf{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--card);border-radius:0 0 19px 19px;box-shadow:0 -10px 24px rgba(0,0,0,.1)}
+ .opts{padding:16px}
+ .og{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ .og::-webkit-scrollbar{display:none}
+ .og>.eb{flex:none}.chip{flex:none;min-height:42px}
+ .og input[type=text]:not(.num){min-width:200px}
+ .vg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:10px -10px 0;padding:0 10px 6px;scrollbar-width:none}
+ .vg::-webkit-scrollbar{display:none}
+ .v{flex:0 0 86%;scroll-snap-align:center}
+ .ith{padding:14px}.ith h3{font-size:19px}
+ .also{margin:10px 4px 4px}
+}
+@media(prefers-reduced-motion:reduce){.glow,.scan,.sk,.spin{animation:none}.pc,.mc{transition:none}}
+.inst{max-width:1180px;display:flex;align-items:center;gap:14px;margin:0 0 28px;padding:12px 12px 12px 14px;background:var(--side);color:#f7f5ee;border-radius:16px;box-shadow:0 12px 40px rgba(51,48,40,.1)}
+.inst .mark{width:38px;height:38px;font-size:19px;flex:none}
+.inst>div{flex:1;min-width:0}.inst b{display:block;font-size:13px}.inst>div span{display:block;margin-top:2px;color:#b6b6ad;font-size:12px;line-height:1.45}
+.inst .chip{flex:none;border-color:var(--lime);background:var(--lime);color:#182000;font-weight:700}
+.inst .chip:hover{box-shadow:0 0 18px rgba(181,255,45,.45)}
+.inst .x{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#9d9e95;font-size:18px}.inst .x:hover{color:#fff;background:#2c2d28}
+@media(max-width:680px){.inst{margin:-6px 0 22px}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span><span>LookFinder</span></div>
+  <nav class="nav" aria-label="Основная навигация">
+    <button class="nv on" data-view="search" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Найти образ</span></button>
+    <button class="nv" data-view="hist" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>История</span><span class="cnt hidden" id="hc">0</span></button>
+  </nav>
+  <div class="note"><span class="eb">Заметка о Якутске</span>«Зимой стиль начинается с тепла: слои важнее силуэта»</div>
+</aside>
+
+<main>
+<div class="inst hidden" id="inst" role="region" aria-label="Установка приложения">
+  <span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span>
+  <div><b>Установите LookFinder на телефон</b><span id="insth">Иконка на главном экране, запуск в один тап, как обычное приложение.</span></div>
+  <button class="chip hidden" id="instb" type="button">Установить</button>
+  <button class="x" id="instx" type="button" aria-label="Скрыть подсказку"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="wrap" id="v-search">
+  <header class="ph">
+    <div><p class="eb">Ваш AI-стилист · Якутск</p><h1>Найдём вещи<br>с вашего <em>референса</em></h1></div>
+    <p class="hc">Загрузите фотографию — мы распознаем вещи и найдём похожие на маркетплейсах и в объявлениях Якутска.</p>
+  </header>
+  <section class="grid">
+    <div class="up">
+      <div class="frame empty" id="frame" tabindex="0" role="button" aria-label="Загрузить фото: перетащите файл или нажмите">
+        <div class="drop" id="drop"><div class="big"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5h14v-5"/></svg></div><b>Перетащите фото сюда</b>или нажмите, чтобы выбрать файл<br><small>JPG, PNG, WebP · до 10 МБ</small><p style="margin:14px 0 0"><button class="chip cam hidden" id="cam" type="button">📷 Снять на камеру</button></p></div>
+        <img id="prev" class="hidden" alt="Загруженный образ">
+        <span class="rep hidden" id="rep"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5h14v-5"/></svg> Заменить фото</span>
+        <span class="pi hidden" id="pi">01 / 01</span>
+        <div class="scan hidden" id="scan"></div>
+      </div>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <input id="camf" type="file" accept="image/*" capture="environment" hidden>
+      <div class="ferr" id="ferr" role="alert"></div>
+      <div class="opts">
+        <div class="og" id="season"><span class="eb">Сезон</span>
+          <button class="chip" type="button" aria-pressed="false" data-v="зима в Якутске, до −45 °C, нужна очень тёплая одежда">Зима −40°</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="межсезонье, весна или осень">Межсезонье</button>
+          <button class="chip" type="button" aria-pressed="false" data-v="лето, до +35 °C, лёгкая одежда, защита от комаров">Лето</button></div>
+        <div class="og" id="budget"><span class="eb">Цена, ₽</span>
+          <input class="num" id="pmin" type="text" inputmode="numeric" maxlength="9" placeholder="от" aria-label="Цена от, рублей">
+          <input class="num" id="pmax" type="text" inputmode="numeric" maxlength="9" placeholder="до" aria-label="Цена до, рублей">
+          <button class="chip" type="button" aria-pressed="false" data-min="" data-max="3000">до 3 тыс.</button>
+          <button class="chip" type="button" aria-pressed="false" data-min="3000" data-max="10000">3–10 тыс.</button>
+          <button class="chip" type="button" aria-pressed="false" data-min="10000" data-max="30000">10–30 тыс.</button></div>
+        <div class="og"><span class="eb"><label for="style">Стиль</label></span><input id="style" type="text" maxlength="120" placeholder="Например: спокойный городской, без меха"></div>
+      </div>
+      <div class="uf">
+        <div><strong id="ut">Фото не выбрано</strong><span>Сезон, бюджет и стиль — по желанию</span></div>
+        <button class="glow" id="go" type="button" disabled><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg><span id="gt">Найти похожие вещи</span><svg viewBox="0 0 24 24" id="ga"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <aside class="tp" aria-live="polite">
+      <div class="th"><span><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span><div><p class="eb">Советы стилиста</p><h2>С чем сочетать</h2></div></div>
+      <div id="tips"></div>
+    </aside>
+  </section>
+
+  <section class="res" aria-live="polite">
+    <div id="r-empty" class="box empty"><h2>Здесь появятся найденные вещи</h2><p>Загрузите фото и нажмите «Найти похожие вещи». Мы опишем образ, выделим до трёх предметов и подготовим готовые поисковые запросы.</p>
+      <div class="steps"><div><b>1. Фото</b>Образ целиком или одна вещь</div><div><b>2. Поиск</b>Wildberries, Ozon, Lamoda, Авито Якутск, Doska Ykt</div><div><b>3. Советы</b>Три идеи, с чем сочетать</div></div></div>
+    <div id="r-load" class="box hidden"><div class="lt"><div class="spin"></div><span id="ltx">Смотрю на образ…</span></div>
+      <div class="pg"><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div></div><p class="foot">Подробный разбор занимает до минуты.</p></div>
+    <div id="r-err" class="box err hidden" role="alert"><h2 id="et"></h2><p id="em"></p><button class="btn2" id="retry" type="button">Попробовать ещё раз</button></div>
+    <div id="r-res" class="hidden">
+      <div class="sh"><div><p class="eb" id="rc"></p><h2>Похожие вещи</h2></div></div>
+      <p class="lead" id="sd"></p><div class="tags" id="st"></div><p class="inv hidden" id="inv"></p>
+      <div class="its" id="items"></div>
+      <details class="box crit"><summary>Как критерии превращаются в фильтры</summary><ol><li><b>Сходство с фото</b> — сортировка «по популярности» и точные цвет и состав в запросе</li><li><b>Надёжность продавца</b> — сортировка «по рейтингу» и проверенные площадки</li><li><b>Качество</b> — материал в запросе: шерсть, хлопок, натуральная кожа вместо плотного акрила</li><li><b>Выгода</b> — «сначала дешевле» и ваш диапазон цены</li><li><b>Якутск</b> — Авито Якутск и Doska Ykt для вещей рядом, фильтр «с доставкой» на Авито</li></ol></details>
+      <p class="foot">Ссылки открывают поиск с фильтрами, указанными на карточке: сортировка и цена передаются в адрес, цвет и состав — в тексте запроса. Размер, пол и срок доставки выберите на самом сайте. ИИ не видит живых цен и наличия, поэтому рейтинг продавца и отзывы проверьте там.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap hidden" id="v-hist">
+  <header class="ph"><div><p class="eb">Только на этом устройстве</p><h1>История<br><em>поисков</em></h1></div>
+    <p class="hc">Последние 12 анализов сохраняются в вашем браузере. Аккаунт не нужен.</p></header>
+  <div class="hb"><strong id="hn"></strong><button class="btn2" id="hclr" type="button">Очистить</button></div>
+  <div class="mg" id="hl"></div>
+  <div class="box empty hidden" id="h-empty"><h2>История пока пуста</h2><p>После первого поиска результат появится здесь, и к нему можно будет вернуться.</p><p style="margin-top:16px"><button class="glow" style="margin:0 auto" type="button" id="h2s"><span>Найти образ</span></button></p></div>
+</div>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var blob=null,blobs=[],thumb="",timer=null,busy=false,cur=null,MAXB=10*1024*1024;
+/* Параметры ссылок: Wildberries sort и Авито pmin/pmax/s подтверждены документацией сервисов-парсеров;
+   Ozon (sorting, currency_price) и Авито d=1 — по памяти; Lamoda и Doska Ykt принимают только текст запроса. */
+var SHOPS=[
+ {n:"Wildberries",k:"маркетплейс",s:{popular:"popular",rating:"rate",price_asc:"priceup",new:"newly"},p:1,
+  u:function(q,o){o=o||{};var a=["search="+encodeURIComponent(q)];
+   if(o.sort&&this.s[o.sort])a.push("sort="+this.s[o.sort]);
+   if(o.price&&(o.price.min||o.price.max))a.push("priceU="+encodeURIComponent((o.price.min||0)*100+";"+(o.price.max||10000000)*100));
+   return "https://www.wildberries.ru/catalog/0/search.aspx?"+a.join("&")}},
+ {n:"Ozon",k:"маркетплейс",s:{rating:"rating",price_asc:"price",new:"new"},p:1,
+  u:function(q,o){o=o||{};var a=["text="+encodeURIComponent(q)];
+   if(o.sort&&this.s[o.sort])a.push("sorting="+this.s[o.sort]);
+   if(o.price&&(o.price.min||o.price.max))a.push("currency_price="+encodeURIComponent((o.price.min||0)+".000;"+(o.price.max||10000000)+".000"));
+   return "https://www.ozon.ru/search/?"+a.join("&")}},
+ {n:"Lamoda",k:"маркетплейс",s:{},p:0,
+  u:function(q){return "https://www.lamoda.ru/catalogsearch/result/?q="+encodeURIComponent(q)}},
+ {n:"Авито Якутск",k:"ресейл · Якутск",l:1,s:{price_asc:"1",new:"104"},p:1,d:1,
+  u:function(q,o){o=o||{};var a=["q="+encodeURIComponent(q)];
+   if(o.price&&o.price.min)a.push("pmin="+o.price.min);
+   if(o.price&&o.price.max)a.push("pmax="+o.price.max);
+   if(o.sort&&this.s[o.sort])a.push("s="+this.s[o.sort]);
+   if(o.deliv)a.push("d=1");
+   return "https://www.avito.ru/yakutsk?"+a.join("&")}},
+ {n:"Doska Ykt",k:"объявления · Якутск",l:1,s:{},p:0,
+  u:function(q){return "https://doska.ykt.ru/?q="+encodeURIComponent(q)}}];
+var SORTL={popular:"по популярности",rating:"по рейтингу",price_asc:"сначала дешевле",new:"сначала новые"};
+function num(x){var n=parseInt(String(x).replace(/\D/g,""),10);return n>0?n:0}
+function priceRange(){var a=num($("pmin").value),b=num($("pmax").value);if(a&&b&&a>b){var t=a;a=b;b=t}return{min:a,max:b}}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function priceText(p){return "Цена: "+(p.min?"от "+fmt(p.min)+" ":"")+(p.max?"до "+fmt(p.max)+" ":"")+"₽"}
+
+/* ---------- навигация ---------- */
+function view(v){
+ $("v-search").classList.toggle("hidden",v!=="search");$("v-hist").classList.toggle("hidden",v!=="hist");
+ document.querySelectorAll(".nv").forEach(function(b){b.classList.toggle("on",b.dataset.view===v)});
+ if(v==="hist")renderHist();window.scrollTo(0,0)}
+document.querySelectorAll(".nv").forEach(function(b){b.addEventListener("click",function(){view(b.dataset.view)})});
+$("h2s").addEventListener("click",function(){view("search")});
+
+/* ---------- история (localStorage, без аккаунта) ---------- */
+function hget(){try{return JSON.parse(localStorage.getItem("lf_hist")||"[]")}catch(e){return[]}}
+function hset(a){try{localStorage.setItem("lf_hist",JSON.stringify(a));return true}catch(e){return false}}
+function hsave(data){
+ var a=hget();a.unshift({id:Date.now(),thumb:thumb,data:data});a=a.slice(0,12);
+ if(!hset(a)){a=a.slice(0,5);if(!hset(a)){a.forEach(function(x){x.thumb=""});hset(a)}}
+ hcount()}
+function hcount(){var n=hget().length,c=$("hc");c.textContent=n;c.classList.toggle("hidden",!n)}
+function plural(n,a,b,c){var m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c))}
+function renderHist(){
+ var a=hget(),l=$("hl");l.textContent="";
+ $("h-empty").classList.toggle("hidden",a.length>0);$("hclr").classList.toggle("hidden",!a.length);
+ $("hn").textContent=a.length?plural(a.length,"запись","записи","записей"):"Нет записей";
+ a.forEach(function(h,i){
+  var b=el("button","mc");b.type="button";
+  if(h.thumb){var im=el("img");im.src=h.thumb;im.alt="Фото из поиска";b.appendChild(im)}else b.appendChild(el("div"));
+  var t=el("div","t");t.appendChild(el("span","",String(i+1).padStart(2,"0")+" · "+new Date(h.id).toLocaleDateString("ru-RU",{day:"numeric",month:"long"})));
+  t.appendChild(el("h2","",h.data.summary));t.appendChild(el("p","",plural(h.data.items.length,"вещь","вещи","вещей")));b.appendChild(t);
+  var g=el("span","go");g.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg>';b.appendChild(g);
+  b.addEventListener("click",function(){restore(h)});l.appendChild(b)})}
+var sure=false;
+$("hclr").addEventListener("click",function(){
+ if(!sure){sure=true;this.textContent="Точно очистить?";var s=this;setTimeout(function(){sure=false;s.textContent="Очистить"},3000);return}
+ sure=false;this.textContent="Очистить";hset([]);hcount();renderHist()});
+function restore(h){
+ view("search");blob=null;blobs=[];thumb=h.thumb||"";
+ if(h.thumb){$("prev").src=h.thumb;frameOn("Из истории")}else frameOff();
+ $("go").disabled=true;renderResult(h.data)}
+
+/* ---------- выбор и предпросмотр фото ---------- */
+var fr=$("frame"),fi=$("file");
+fr.addEventListener("click",function(){fi.click()});
+fr.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();fi.click()}});
+["dragenter","dragover"].forEach(function(v){fr.addEventListener(v,function(e){e.preventDefault();fr.classList.add("over")})});
+["dragleave","drop"].forEach(function(v){fr.addEventListener(v,function(e){e.preventDefault();fr.classList.remove("over")})});
+fr.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)setFile(f)});
+fi.addEventListener("change",function(){if(fi.files[0])setFile(fi.files[0]);fi.value=""});
+function frameOn(txt){fr.classList.remove("empty");$("drop").classList.add("hidden");$("prev").classList.remove("hidden");$("rep").classList.remove("hidden");$("pi").classList.remove("hidden");$("ut").textContent=txt}
+function frameOff(){fr.classList.add("empty");$("drop").classList.remove("hidden");$("prev").classList.add("hidden");$("rep").classList.add("hidden");$("pi").classList.add("hidden");$("ut").textContent="Фото не выбрано"}
+function setFile(f){
+ $("ferr").textContent="";
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$("ferr").textContent="Нужен файл JPG, PNG или WebP.";return}
+ if(f.size>MAXB){$("ferr").textContent="Файл больше 10 МБ — выберите поменьше.";return}
+ Promise.all([pieces(f),scale(f,220,.7,false)]).then(function(r){
+  blobs=r[0];blob=blobs[0];thumb=r[1];$("prev").src=URL.createObjectURL(f);
+  frameOn(f.name.length>30?f.name.slice(0,27)+"…":f.name);$("go").disabled=false;
+  if(!busy)showR("r-empty")
+ }).catch(function(){$("ferr").textContent="Не удалось прочитать изображение. Попробуйте другой файл."})}
+/* Целый кадр + два увеличенных фрагмента: мелкие детали (галстук, ремень, часы) видны лучше */
+function pieces(f){
+ return createImageBitmap(f).then(function(bm){
+  var W=bm.width,H=bm.height;
+  function cut(sx,sy,sw,sh){
+   var s=Math.min(1.5,1280/Math.max(sw,sh)),c=document.createElement("canvas");
+   c.width=Math.round(sw*s);c.height=Math.round(sh*s);c.getContext("2d").drawImage(bm,sx,sy,sw,sh,0,0,c.width,c.height);
+   return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.88)})}
+  var jobs=[cut(0,0,W,H)];
+  if(Math.max(W,H)>=700){
+   if(H>=W){var h=Math.round(H*.58);jobs.push(cut(0,0,W,h),cut(0,H-h,W,h))}
+   else{var w=Math.round(W*.58);jobs.push(cut(0,0,w,H),cut(W-w,0,w,H))}}
+  return Promise.all(jobs)})}
+function scale(f,max,q,asBlob){
+ return createImageBitmap(f).then(function(bm){
+  var s=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement("canvas");
+  c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  if(!asBlob)return c.toDataURL("image/jpeg",q);
+  return new Promise(function(res,rej){c.toBlob(function(b){b?res(b):rej()},"image/jpeg",q)})})}
+
+/* ---------- состояния ---------- */
+function showR(id){["r-empty","r-load","r-err","r-res"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function setTips(arr){
+ var t=$("tips");t.textContent="";
+ for(var i=0;i<3;i++){var d=el("div","tip");d.appendChild(el("span","","0"+(i+1)));
+  if(arr)d.appendChild(el("p","",arr[i]));else{var w=el("div");w.appendChild(el("div","sk"));var s2=el("div","sk");s2.style.cssText="width:70%;margin-top:8px";w.appendChild(s2);d.appendChild(w)}
+  t.appendChild(d)}
+ if(!arr){var n=el("p","foot","Советы появятся после анализа фото.");n.style.margin="2px 0 8px";t.appendChild(n)}}
+setTips(null);hcount();
+function pick(g){var b=$(g).querySelector('[aria-pressed="true"]');return b?b.dataset.v:""}
+$("season").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+ var on=b.getAttribute("aria-pressed")==="true";$("season").querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed",on?"false":"true")});
+function clearPresets(){$("budget").querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")})}
+$("budget").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+ var on=b.getAttribute("aria-pressed")==="true";clearPresets();
+ if(on){$("pmin").value="";$("pmax").value=""}else{b.setAttribute("aria-pressed","true");$("pmin").value=b.dataset.min?fmt(b.dataset.min):"";$("pmax").value=b.dataset.max?fmt(b.dataset.max):""}});
+["pmin","pmax"].forEach(function(id){$(id).addEventListener("input",function(){clearPresets();var n=num(this.value);this.value=n?fmt(n):""})});
+var camf=$("camf");
+if(window.matchMedia&&matchMedia("(pointer:coarse)").matches)$("cam").classList.remove("hidden");
+$("cam").addEventListener("click",function(e){e.stopPropagation();camf.click()});
+camf.addEventListener("change",function(){if(camf.files[0])setFile(camf.files[0]);camf.value=""});
+
+function fail(t,m,retry){$("et").textContent=t;$("em").textContent=m;$("retry").classList.toggle("hidden",!retry||!blob);showR("r-err")}
+function setBusy(b){busy=b;$("go").disabled=b||!blob;$("go").classList.toggle("busy",b);$("scan").classList.toggle("hidden",!b);
+ $("gt").textContent=b?"Ищем совпадения…":"Найти похожие вещи";$("ga").classList.toggle("hidden",b)}
+function startLoad(){
+ var m=["Осматриваю образ по зонам…","Ищу мелкие детали: галстуки, ремни, часы…","Подбираю варианты покупки…","Ранжирую по надёжности и качеству…"],i=0;
+ $("ltx").textContent=m[0];showR("r-load");setTips(null);
+ timer=setInterval(function(){i=Math.min(i+1,3);$("ltx").textContent=m[i]},7000)}
+
+/* ---------- запрос к модели ---------- */
+/* Запрос уходит на сервер сайта (Netlify AI Gateway) — работает с любого устройства */
+function apiErr(code){var e=new Error(code);e.code=code;return e}
+function analyze(imgs){
+ var fd=new FormData(),pr=priceRange();
+ imgs.forEach(function(b,i){fd.append("image",b,"photo-"+i+".jpg")});
+ fd.append("season",pick("season"));fd.append("style",$("style").value.trim());
+ if(pr.min)fd.append("pmin",pr.min);if(pr.max)fd.append("pmax",pr.max);
+ return fetch("/api/analyze",{method:"POST",body:fd}).then(function(r){
+  if(r.status===429)throw apiErr("rate_limited");
+  if(!r.ok||!r.body)throw apiErr(r.status===400?"bad_request":"failed");
+  var rd=r.body.getReader(),dec=new TextDecoder(),buf="",text="",err=null,fin=false;
+  function line(l){if(!l.trim())return;var o;try{o=JSON.parse(l)}catch(e){return}
+   if(typeof o.t==="string")text+=o.t;else if(o.error)err=o.error;else if(o.done)fin=true}
+  function pump(){return rd.read().then(function(x){
+   if(x.value){buf+=dec.decode(x.value,{stream:true});var ls=buf.split("\n");buf=ls.pop();ls.forEach(line)}
+   if(!x.done)return pump();
+   line(buf+dec.decode());
+   if(err)throw apiErr(err);
+   if(!fin&&!text)throw apiErr("failed");
+   return{text:text}})}
+  return pump()})}
+
+function str(x){return typeof x==="string"?x.replace(/\s+/g," ").trim():""}
+function extractJSON(t){
+ var s=String(t==null?"":t).replace(/^\uFEFF/,"").replace(/```(?:json)?/gi,"").trim();
+ var a=s.indexOf("{");if(a<0)return null;
+ var d=0,ins=false,esc=false;
+ for(var i=a;i<s.length;i++){var c=s[i];
+  if(ins){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')ins=false;continue}
+  if(c==='"')ins=true;else if(c==="{")d++;else if(c==="}"){d--;if(d===0)return s.slice(a,i+1)}}
+ return null}
+function tryParse(s){
+ var f1=s.replace(/[\u0000-\u001F]+/g," ").replace(/,\s*([}\]])/g,"$1"),f2=f1.replace(/[\u201C\u201D\u00AB\u00BB]/g,'"'),v=[s,f1,f2];
+ for(var i=0;i<v.length;i++){try{var o=JSON.parse(v[i]);if(o&&typeof o==="object"&&!Array.isArray(o))return o}catch(e){}}
+ return null}
+var SORTS=["popular","rating","price_asc","new"],DEFSORT=["popular","rating","price_asc"];
+function cleanQ(x){var q=str(x).replace(/["«»“”.,;:!]/g,""),w=q.split(" ");return w.length>5?w.slice(0,5).join(" "):q}
+function shopOf(s){
+ var l=str(s).toLowerCase();
+ for(var i=0;i<SHOPS.length;i++){var n=SHOPS[i].n.toLowerCase();if(l===n||(l&&l.indexOf(n.split(" ")[0])>-1))return SHOPS[i].n}
+ return "Wildberries"}
+function parse(t){
+ if(!str(t))return{error:"empty"};
+ var raw=extractJSON(t);if(!raw)return{error:"invalid"};
+ var o=tryParse(raw);if(!o||!Array.isArray(o.items))return{error:"invalid"};
+ var cl=[];
+ o.items.forEach(function(it){
+  if(!it||typeof it!=="object")return;var n=str(it.name);if(!n)return;
+  var d=Array.isArray(it.details)?it.details.join(", "):it.details,q=cleanQ(it.search_query)||n;
+  var vs=(Array.isArray(it.variants)?it.variants:[]).map(function(v){
+   if(!v||typeof v!=="object")return null;var vt=str(v.title);if(!vt)return null;
+   return{label:str(v.label)||"Вариант",title:vt,shop:shopOf(v.shop),query:cleanQ(v.query)||q,sort:str(v.sort).toLowerCase(),
+    delivery:v.delivery===true||str(v.delivery)==="true",color:str(v.color),material:str(v.material),price:str(v.price),why:str(v.why)}}).filter(Boolean).slice(0,3);
+  /* гарантируем разную выдачу: у каждого варианта своя сортировка */
+  var seen={};
+  vs.forEach(function(v,k){
+   var so=SORTS.indexOf(v.sort)>-1?v.sort:(DEFSORT[k]||"popular"),key=v.shop+"|"+v.query+"|";
+   if(seen[key+so]){for(var j=0;j<SORTS.length;j++){if(!seen[key+SORTS[j]]){so=SORTS[j];break}}}
+   seen[key+so]=1;v.sort=so});
+  cl.push({name:n,details:str(d),search_query:q,variants:vs})});
+ cl=cl.slice(0,5);
+ if(!cl.length)return{error:"noitems",reason:str(o.summary)};
+ var tips=(Array.isArray(o.stylist_tips)?o.stylist_tips:[]).map(str).filter(Boolean);
+ if(tips.length<3)return{error:"invalid"};
+ var inv=(Array.isArray(o.inventory)?o.inventory:[]).map(str).filter(Boolean).slice(0,14);
+ return{data:{summary:str(o.summary)||cl.map(function(c){return c.name}).join(", "),inventory:inv,items:cl,stylist_tips:tips.slice(0,3)}}}
+
+$("go").addEventListener("click",run);$("retry").addEventListener("click",run);
+function run(){
+ if(busy||!blob)return;
+ if(navigator.onLine===false){fail("Нет интернета","Для анализа фото нужно подключение к сети. Проверьте интернет и повторите.",true);return}
+ setBusy(true);startLoad();
+ var done=function(){clearInterval(timer);setBusy(false)};
+ var go=function(n,imgs){
+  return analyze(imgs).catch(function(e){
+   var c=e&&e.code;
+   if(imgs.length>1&&c!=="rate_limited")return analyze(imgs.slice(0,1));
+   throw e
+  }).then(function(r){
+   var p=parse(r&&r.text);
+   if((p.error==="empty"||p.error==="invalid")&&n<1)return go(n+1,imgs);
+   done();
+   if(p.error==="empty"){fail("Пустой ответ","Модель ничего не вернула. Попробуйте ещё раз или загрузите другое фото.",true);return}
+   if(p.error==="invalid"){fail("Ответ не распознан","Модель вернула данные в неверном формате, повторная попытка тоже не удалась. Нажмите «Попробовать ещё раз».",true);return}
+   if(p.error==="noitems"){fail("Одежду не нашли",(p.reason||"На фото не видно одежды.")+" Загрузите фото, где образ или вещь видны целиком.",false);return}
+   var pr=priceRange(),tg=[],sb=$("season").querySelector('[aria-pressed="true"]');if(sb)tg.push(sb.textContent);if(pr.min||pr.max)tg.push(priceText(pr));
+   p.data.price=pr;p.data.tags=tg;renderResult(p.data);hsave(p.data)})};
+ go(0,blobs.length?blobs:[blob]).catch(function(e){
+  done();var c=e&&e.code;
+  if(c==="rate_limited")fail("Слишком много запросов","Подождите минуту и повторите.",true);
+  else if(c==="bad_request")fail("Фото не принято","Не удалось отправить изображение. Попробуйте другое фото.",true);
+  else fail("Сбой анализа","Проверьте соединение и повторите попытку.",true)})}
+
+/* ---------- вывод результата ---------- */
+function applied(s,v,pr){
+ var r=[];
+ if(v.sort&&s.s[v.sort])r.push("Сортировка: "+SORTL[v.sort]);
+ if(s.p&&(pr.min||pr.max))r.push(priceText(pr));
+ if(s.d&&v.delivery)r.push("С доставкой");
+ if(v.color)r.push("Цвет: "+v.color);
+ if(v.material)r.push("Состав: "+v.material);
+ return r}
+function renderResult(d){
+ $("rc").textContent="Распознано: "+plural(d.items.length,"вещь","вещи","вещей");
+ $("sd").textContent=d.summary;
+ var t=$("st");t.textContent="";
+ (d.tags||[]).forEach(function(x){t.appendChild(el("span","tag",x))});
+ var pr=d.price||{min:0,max:0};
+ var iv=$("inv");iv.textContent="";
+ if(d.inventory&&d.inventory.length){iv.appendChild(el("b","","Замечено на образе: "));iv.appendChild(document.createTextNode(d.inventory.join(" · ")));iv.classList.remove("hidden")}else iv.classList.add("hidden");
+ var box=$("items");box.textContent="";
+ d.items.forEach(function(it,n){
+  var c=el("article","it"),h=el("div","ith");
+  h.appendChild(el("span","n","0"+(n+1)));h.appendChild(el("h3","",it.name));
+  h.appendChild(el("p","",it.details||"Подробности на фото не видны"));c.appendChild(h);
+  var vs=it.variants&&it.variants.length?it.variants:null,vg=el("div","vg");
+  (vs||[{label:"Общий поиск",title:it.name,shop:"Wildberries",query:it.search_query,sort:"popular",delivery:false,color:"",material:"",price:"",why:""}]).forEach(function(v,k){
+   var s=SHOPS.filter(function(x){return x.n===v.shop})[0]||SHOPS[0],top=vs&&k===0;
+   var b=el("div","v"+(top?" top":"")),l=el("div","vl");
+   l.appendChild(el("span","vb",v.label));if(top)l.appendChild(el("span","rec","Лучший выбор"));b.appendChild(l);
+   b.appendChild(el("h4","",v.title));
+   var m=el("div","vm",s.n);if(v.price)m.appendChild(el("span","","  ·  ориентир "+v.price));b.appendChild(m);
+   if(v.why)b.appendChild(el("p","",v.why));
+   var q=el("div","q");q.appendChild(el("code","",v.query));b.appendChild(q);
+   var fl=applied(s,v,pr);
+   if(fl.length){var f=el("div","fls");fl.forEach(function(x){f.appendChild(el("span","",x))});b.appendChild(f)}
+   var a=el("a","vgo");a.href=s.u(v.query,{sort:v.sort,price:pr,deliv:v.delivery});a.target="_blank";a.rel="noopener noreferrer";
+   a.appendChild(el("span","","Открыть в "+s.n));a.appendChild(el("span","","→"));b.appendChild(a);vg.appendChild(b)});
+  c.appendChild(vg);
+  var al=el("div","also");al.appendChild(document.createTextNode("Общий запрос «"+it.search_query+"» — искать ещё:"));
+  SHOPS.forEach(function(s){var a=el("a","",s.n);a.href=s.u(it.search_query,{price:pr});a.target="_blank";a.rel="noopener noreferrer";al.appendChild(a)});
+  var cb=el("button","","Копировать запрос");cb.type="button";
+  cb.addEventListener("click",function(){try{navigator.clipboard.writeText(it.search_query).then(function(){cb.textContent="Скопировано"})}catch(e){}});
+  al.appendChild(cb);c.appendChild(al);box.appendChild(c)});
+ setTips(d.stylist_tips);showR("r-res");
+ if(window.innerWidth<=980)$("r-res").scrollIntoView({behavior:"smooth",block:"start"})}
+
+
+/* ---------- приложение на телефон (PWA) ---------- */
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});
+(function(){
+ var box=$("inst"),btn=$("instb"),ev=null;
+ var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ var dismissed=false;try{dismissed=localStorage.getItem("lf_inst_x")==="1"}catch(e){}
+ if(standalone||dismissed)return;
+ var ua=navigator.userAgent||"",ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(ios){$("insth").textContent="Нажмите «Поделиться» внизу экрана и выберите «На экран „Домой“».";box.classList.remove("hidden")}
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;btn.classList.remove("hidden");box.classList.remove("hidden")});
+ btn.addEventListener("click",function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(c){ev=null;if(c&&c.outcome==="accepted")box.classList.add("hidden")}).catch(function(){})});
+ $("instx").addEventListener("click",function(){box.classList.add("hidden");try{localStorage.setItem("lf_inst_x","1")}catch(e){}});
+ window.addEventListener("appinstalled",function(){box.classList.add("hidden")});
+})();
+})();
+</script>
+</body>
+</html>
