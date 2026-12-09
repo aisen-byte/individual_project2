@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LookFinder — поиск одежды по фото в Якутске</title>
 <meta name="description" content="Загрузите фото — LookFinder распознает вещи и найдёт похожие на маркетплейсах и в объявлениях Якутска.">
@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LookFinder">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Prata&amp;display=swap">
 <style>
 :root{--bg:#f1efe9;--card:#faf9f4;--ink:#24241f;--mute:#77776f;--line:#dedcd4;--sand:#e7e1d7;--err:#a3342b;--errbg:#f9e8e5;--lime:#c8ff4b;--side:#22231f;
 --serif:"Prata",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -202,20 +202,20 @@ input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(
 </head>
 <body>
 <aside class="side">
-  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span><span>LookFinder</span></div>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"></path></svg></span><span>LookFinder</span></div>
   <nav class="nav" aria-label="Основная навигация">
-    <button class="nv on" data-view="search" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Найти образ</span></button>
-    <button class="nv" data-view="hist" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>История</span><span class="cnt hidden" id="hc">0</span></button>
+    <button class="nv on" data-view="search" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Найти образ</span></button>
+    <button class="nv" data-view="hist" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>История</span><span class="cnt hidden" id="hc">0</span></button>
   </nav>
   <div class="note"><span class="eb">Заметка о Якутске</span>«Зимой стиль начинается с тепла: слои важнее силуэта»</div>
 </aside>
 
 <main>
 <div class="inst hidden" id="inst" role="region" aria-label="Установка приложения">
-  <span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span>
+  <span class="mark"><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"></path></svg></span>
   <div><b>Установите LookFinder на телефон</b><span id="insth">Иконка на главном экране, запуск в один тап, как обычное приложение.</span></div>
   <button class="chip hidden" id="instb" type="button">Установить</button>
-  <button class="x" id="instx" type="button" aria-label="Скрыть подсказку"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="x" id="instx" type="button" aria-label="Скрыть подсказку"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
 </div>
 <div class="wrap" id="v-search">
   <header class="ph">
@@ -225,14 +225,14 @@ input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(
   <section class="grid">
     <div class="up">
       <div class="frame empty" id="frame" tabindex="0" role="button" aria-label="Загрузить фото: перетащите файл или нажмите">
-        <div class="drop" id="drop"><div class="big"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5h14v-5"/></svg></div><b>Перетащите фото сюда</b>или нажмите, чтобы выбрать файл<br><small>JPG, PNG, WebP · до 10 МБ</small><p style="margin:14px 0 0"><button class="chip cam hidden" id="cam" type="button">📷 Снять на камеру</button></p></div>
+        <div class="drop" id="drop"><div class="big"><svg viewBox="0 0 24 24"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 14v5h14v-5"></path></svg></div><b>Перетащите фото сюда</b>или нажмите, чтобы выбрать файл<br><small>JPG, PNG, WebP · до 10 МБ</small><p style="margin:14px 0 0"><button class="chip cam hidden" id="cam" type="button">📷 Снять на камеру</button></p></div>
         <img id="prev" class="hidden" alt="Загруженный образ">
-        <span class="rep hidden" id="rep"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M5 14v5h14v-5"/></svg> Заменить фото</span>
+        <span class="rep hidden" id="rep"><svg viewBox="0 0 24 24"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M5 14v5h14v-5"></path></svg> Заменить фото</span>
         <span class="pi hidden" id="pi">01 / 01</span>
         <div class="scan hidden" id="scan"></div>
       </div>
-      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <input id="camf" type="file" accept="image/*" capture="environment" hidden>
+      <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden="">
+      <input id="camf" type="file" accept="image/*" capture="environment" hidden="">
       <div class="ferr" id="ferr" role="alert"></div>
       <div class="opts">
         <div class="og" id="season"><span class="eb">Сезон</span>
@@ -249,11 +249,11 @@ input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(
       </div>
       <div class="uf">
         <div><strong id="ut">Фото не выбрано</strong><span>Сезон, бюджет и стиль — по желанию</span></div>
-        <button class="glow" id="go" type="button" disabled><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg><span id="gt">Найти похожие вещи</span><svg viewBox="0 0 24 24" id="ga"><path d="M5 12h14"/><path d="m14 7 5 5-5 5"/></svg></button>
+        <button class="glow" id="go" type="button" disabled=""><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"></path></svg><span id="gt">Найти похожие вещи</span><svg viewBox="0 0 24 24" id="ga"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg></button>
       </div>
     </div>
     <aside class="tp" aria-live="polite">
-      <div class="th"><span><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"/></svg></span><div><p class="eb">Советы стилиста</p><h2>С чем сочетать</h2></div></div>
+      <div class="th"><span><svg viewBox="0 0 24 24"><path d="m12 3 1.1 3.2a6 6 0 0 0 3.7 3.7L20 11l-3.2 1.1a6 6 0 0 0-3.7 3.7L12 19l-1.1-3.2a6 6 0 0 0-3.7-3.7L4 11l3.2-1.1a6 6 0 0 0 3.7-3.7L12 3Z"></path></svg></span><div><p class="eb">Советы стилиста</p><h2>С чем сочетать</h2></div></div>
       <div id="tips"></div>
     </aside>
   </section>
@@ -288,30 +288,41 @@ input[type=text]{flex:1;min-width:0;border:1px solid var(--line);background:var(
 var $=function(i){return document.getElementById(i)};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var blob=null,blobs=[],thumb="",timer=null,busy=false,cur=null,MAXB=10*1024*1024;
+/* Атрибуты вещи дописываются в поисковый запрос — так фильтры пола, цвета и материала
+   попадают в выдачу любого магазина; цена — в параметры цены, где они поддерживаются. */
+function attrQ(q,o){
+ var w=str(q).split(/\s+/).filter(Boolean),low=" "+w.join(" ").toLowerCase()+" ";
+ [o.gender,o.color,o.material].forEach(function(x){
+  x=str(x).split(/[,;/]/)[0].trim().toLowerCase();
+  if(x&&x!=="унисекс"&&low.indexOf(" "+x+" ")<0&&w.length<7){w.push(x);low+=" "+x+" "}});
+ return w.join(" ")}
+function parsePrice(x){
+ var a=str(x).match(/\d[\d\s]{2,}/g)||[],n=a.map(function(t){return num(t)}).filter(Boolean);
+ return{min:n[0]||0,max:n[1]||(n[0]?Math.round(n[0]*1.3):0)}}
 /* Параметры ссылок: Wildberries sort и Авито pmin/pmax/s подтверждены документацией сервисов-парсеров;
    Ozon (sorting, currency_price) и Авито d=1 — по памяти; Lamoda и Doska Ykt принимают только текст запроса. */
 var SHOPS=[
  {n:"Wildberries",k:"маркетплейс",s:{popular:"popular",rating:"rate",price_asc:"priceup",new:"newly"},p:1,
-  u:function(q,o){o=o||{};var a=["search="+encodeURIComponent(q)];
+  u:function(q,o){o=o||{};q=attrQ(q,o);var a=["search="+encodeURIComponent(q)];
    if(o.sort&&this.s[o.sort])a.push("sort="+this.s[o.sort]);
    if(o.price&&(o.price.min||o.price.max))a.push("priceU="+encodeURIComponent((o.price.min||0)*100+";"+(o.price.max||10000000)*100));
    return "https://www.wildberries.ru/catalog/0/search.aspx?"+a.join("&")}},
  {n:"Ozon",k:"маркетплейс",s:{rating:"rating",price_asc:"price",new:"new"},p:1,
-  u:function(q,o){o=o||{};var a=["text="+encodeURIComponent(q)];
+  u:function(q,o){o=o||{};q=attrQ(q,o);var a=["text="+encodeURIComponent(q)];
    if(o.sort&&this.s[o.sort])a.push("sorting="+this.s[o.sort]);
    if(o.price&&(o.price.min||o.price.max))a.push("currency_price="+encodeURIComponent((o.price.min||0)+".000;"+(o.price.max||10000000)+".000"));
    return "https://www.ozon.ru/search/?"+a.join("&")}},
  {n:"Lamoda",k:"маркетплейс",s:{},p:0,
-  u:function(q){return "https://www.lamoda.ru/catalogsearch/result/?q="+encodeURIComponent(q)}},
+  u:function(q,o){q=attrQ(q,o||{});return "https://www.lamoda.ru/catalogsearch/result/?q="+encodeURIComponent(q)}},
  {n:"Авито Якутск",k:"ресейл · Якутск",l:1,s:{price_asc:"1",new:"104"},p:1,d:1,
-  u:function(q,o){o=o||{};var a=["q="+encodeURIComponent(q)];
+  u:function(q,o){o=o||{};q=attrQ(q,o);var a=["q="+encodeURIComponent(q)];
    if(o.price&&o.price.min)a.push("pmin="+o.price.min);
    if(o.price&&o.price.max)a.push("pmax="+o.price.max);
    if(o.sort&&this.s[o.sort])a.push("s="+this.s[o.sort]);
    if(o.deliv)a.push("d=1");
    return "https://www.avito.ru/yakutsk?"+a.join("&")}},
  {n:"Doska Ykt",k:"объявления · Якутск",l:1,s:{},p:0,
-  u:function(q){return "https://doska.ykt.ru/?q="+encodeURIComponent(q)}}];
+  u:function(q,o){q=attrQ(q,o||{});return "https://doska.ykt.ru/?q="+encodeURIComponent(q)}}];
 var SORTL={popular:"по популярности",rating:"по рейтингу",price_asc:"сначала дешевле",new:"сначала новые"};
 function num(x){var n=parseInt(String(x).replace(/\D/g,""),10);return n>0?n:0}
 function priceRange(){var a=num($("pmin").value),b=num($("pmax").value);if(a&&b&&a>b){var t=a;a=b;b=t}return{min:a,max:b}}
@@ -425,7 +436,7 @@ function startLoad(){
  timer=setInterval(function(){i=Math.min(i+1,3);$("ltx").textContent=m[i]},7000)}
 
 /* ---------- запрос к модели ---------- */
-/* Запрос уходит на сервер сайта (Netlify AI Gateway) — работает с любого устройства */
+/* Запрос уходит на серверную функцию /api/analyze (Google Gemini) — ключ не попадает в браузер */
 function apiErr(code){var e=new Error(code);e.code=code;return e}
 function analyze(imgs){
  var fd=new FormData(),pr=priceRange();
@@ -477,14 +488,14 @@ function parse(t){
   var vs=(Array.isArray(it.variants)?it.variants:[]).map(function(v){
    if(!v||typeof v!=="object")return null;var vt=str(v.title);if(!vt)return null;
    return{label:str(v.label)||"Вариант",title:vt,shop:shopOf(v.shop),query:cleanQ(v.query)||q,sort:str(v.sort).toLowerCase(),
-    delivery:v.delivery===true||str(v.delivery)==="true",color:str(v.color),material:str(v.material),price:str(v.price),why:str(v.why)}}).filter(Boolean).slice(0,3);
+    delivery:v.delivery===true||str(v.delivery)==="true",gender:str(v.gender),color:str(v.color),material:str(v.material),price:str(v.price),why:str(v.why)}}).filter(Boolean).slice(0,3);
   /* гарантируем разную выдачу: у каждого варианта своя сортировка */
   var seen={};
   vs.forEach(function(v,k){
    var so=SORTS.indexOf(v.sort)>-1?v.sort:(DEFSORT[k]||"popular"),key=v.shop+"|"+v.query+"|";
    if(seen[key+so]){for(var j=0;j<SORTS.length;j++){if(!seen[key+SORTS[j]]){so=SORTS[j];break}}}
    seen[key+so]=1;v.sort=so});
-  cl.push({name:n,details:str(d),search_query:q,variants:vs})});
+  cl.push({name:n,details:str(d),gender:str(it.gender),color:str(it.color),material:str(it.material),search_query:q,variants:vs})});
  cl=cl.slice(0,5);
  if(!cl.length)return{error:"noitems",reason:str(o.summary)};
  var tips=(Array.isArray(o.stylist_tips)?o.stylist_tips:[]).map(str).filter(Boolean);
@@ -519,13 +530,17 @@ function run(){
   else fail("Сбой анализа","Проверьте соединение и повторите попытку.",true)})}
 
 /* ---------- вывод результата ---------- */
-function applied(s,v,pr){
+function applied(s,v,pr,it){
  var r=[];
  if(v.sort&&s.s[v.sort])r.push("Сортировка: "+SORTL[v.sort]);
  if(s.p&&(pr.min||pr.max))r.push(priceText(pr));
  if(s.d&&v.delivery)r.push("С доставкой");
- if(v.color)r.push("Цвет: "+v.color);
- if(v.material)r.push("Состав: "+v.material);
+ var g=v.gender||(it&&it.gender);
+ if(g&&str(g).toLowerCase()!=="унисекс")r.push("Пол: "+g);
+ var c=v.color||(it&&it.color);
+ if(c)r.push("Цвет: "+c);
+ var m=v.material||(it&&it.material);
+ if(m)r.push("Состав: "+m);
  return r}
 function renderResult(d){
  $("rc").textContent="Распознано: "+plural(d.items.length,"вещь","вещи","вещей");
@@ -543,19 +558,20 @@ function renderResult(d){
   var vs=it.variants&&it.variants.length?it.variants:null,vg=el("div","vg");
   (vs||[{label:"Общий поиск",title:it.name,shop:"Wildberries",query:it.search_query,sort:"popular",delivery:false,color:"",material:"",price:"",why:""}]).forEach(function(v,k){
    var s=SHOPS.filter(function(x){return x.n===v.shop})[0]||SHOPS[0],top=vs&&k===0;
+   var vp=parsePrice(v.price),usePr=(pr.min||pr.max)?pr:vp,g=v.gender||it.gender,c=v.color||it.color,m=v.material||it.material;
    var b=el("div","v"+(top?" top":"")),l=el("div","vl");
    l.appendChild(el("span","vb",v.label));if(top)l.appendChild(el("span","rec","Лучший выбор"));b.appendChild(l);
    b.appendChild(el("h4","",v.title));
    var m=el("div","vm",s.n);if(v.price)m.appendChild(el("span","","  ·  ориентир "+v.price));b.appendChild(m);
    if(v.why)b.appendChild(el("p","",v.why));
    var q=el("div","q");q.appendChild(el("code","",v.query));b.appendChild(q);
-   var fl=applied(s,v,pr);
+   var fl=applied(s,v,usePr,it);
    if(fl.length){var f=el("div","fls");fl.forEach(function(x){f.appendChild(el("span","",x))});b.appendChild(f)}
-   var a=el("a","vgo");a.href=s.u(v.query,{sort:v.sort,price:pr,deliv:v.delivery});a.target="_blank";a.rel="noopener noreferrer";
+   var a=el("a","vgo");a.href=s.u(v.query,{sort:v.sort,price:usePr,deliv:v.delivery,gender:g,color:c,material:m});a.target="_blank";a.rel="noopener noreferrer";
    a.appendChild(el("span","","Открыть в "+s.n));a.appendChild(el("span","","→"));b.appendChild(a);vg.appendChild(b)});
   c.appendChild(vg);
   var al=el("div","also");al.appendChild(document.createTextNode("Общий запрос «"+it.search_query+"» — искать ещё:"));
-  SHOPS.forEach(function(s){var a=el("a","",s.n);a.href=s.u(it.search_query,{price:pr});a.target="_blank";a.rel="noopener noreferrer";al.appendChild(a)});
+  SHOPS.forEach(function(s){var a=el("a","",s.n);a.href=s.u(it.search_query,{price:pr,gender:it.gender,color:it.color,material:it.material});a.target="_blank";a.rel="noopener noreferrer";al.appendChild(a)});
   var cb=el("button","","Копировать запрос");cb.type="button";
   cb.addEventListener("click",function(){try{navigator.clipboard.writeText(it.search_query).then(function(){cb.textContent="Скопировано"})}catch(e){}});
   al.appendChild(cb);c.appendChild(al);box.appendChild(c)});

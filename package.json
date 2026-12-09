@@ -1,10 +1,15 @@
 {
-  "name": "lookfinder",
+  "name": "lookfinder-yakutsk",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
-  "dependencies": {
-    "@google/genai": "^1.52.0",
-    "@netlify/server": "^0.1.6"
+  "description": "LookFinder Якутск — AI-стилист: поиск одежды по фото на маркетплейсах и в объявлениях Якутска",
+  "scripts": {
+    "dev": "npx netlify-cli dev",
+    "deploy": "npx netlify-cli deploy --prod",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
